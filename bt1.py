@@ -166,7 +166,7 @@ def show_through_varius_condition(keyword:str =Query(None),min_fee:int = Query(N
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail = "Khong tim thay thong tin phu hop"
             )
-    elif not keyword and min_fee and max_fee:
+    elif keyword is None and min_fee is None and max_fee is None:
         return{
                     "messege": "Tim thay khoa hoc",
                     "data": courses
